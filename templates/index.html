@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>BigMart Sales Prediction</title>
+
+<style>
+
+body{
+font-family: 'Segoe UI', Arial, sans-serif;
+background:#0b1120;
+margin:0;
+padding:0;
+}
+
+.container{
+width:420px;
+margin:auto;
+margin-top:40px;
+background:#111827;
+padding:30px;
+border-radius:12px;
+box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+
+h1{
+text-align:center;
+margin-bottom:22px;
+color:#e5e7eb;
+}
+
+.form-group{
+margin-bottom:16px;
+}
+
+label{
+display:block;
+font-weight:600;
+margin-bottom:5px;
+color:#9ca3af;
+}
+
+input, select{
+width:100%;
+height:45px;
+padding:0 12px;
+border:1px solid #374151;
+border-radius:8px;
+background:#1f2937;
+color:#e5e7eb;
+font-size:14px;
+
+box-sizing:border-box;
+line-height:45px;
+
+/* remove browser default style */
+appearance:none;
+-webkit-appearance:none;
+-moz-appearance:none;
+}
+
+input:focus, select:focus{
+border-color:#6366f1;
+outline:none;
+box-shadow:0 0 0 2px rgba(99,102,241,0.3);
+}
+
+.range{
+font-size:12px;
+color:#6b7280;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:15px;
+font-weight:600;
+transition:0.2s;
+}
+
+.predict{
+background:#6366f1;
+color:white;
+}
+
+.predict:hover{
+background:#4f46e5;
+}
+
+.clear{
+background:#e5e7eb;
+color:#111827;
+}
+
+.clear:hover{
+background:#d1d5db;
+}
+
+.result{
+margin-top:20px;
+padding:15px;
+border-radius:8px;
+background:#1e293b;
+border:1px solid #6366f1;
+font-size:18px;
+text-align:center;
+color:#c7d2fe;
+font-weight:600;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>BigMart Sales Prediction</h1>
+
+<form id="predictionForm" action="/predict" method="post">
+
+
+<div class="form-group">
+<label>Item Weight</label>
+<input type="number" name="Item_Weight" min="0" max="50"
+value="{{ form_data.Item_Weight if form_data else '' }}"
+placeholder="Enter item weight" required>
+<span class="range">(Range: 0 – 50)</span>
+</div>
+
+
+<div class="form-group">
+<label>Item Fat Content</label>
+<select name="Item_Fat_Content">
+<option value="" selected disabled>Select fat content</option>
+<option value="Low Fat" {% if form_data and form_data.Item_Fat_Content=='Low Fat' %}selected{% endif %}>Low Fat</option>
+<option value="Regular" {% if form_data and form_data.Item_Fat_Content=='Regular' %}selected{% endif %}>Regular</option>
+</select>
+</div>
+
+
+<div class="form-group">
+<label>Item Visibility</label>
+<input type="number" step="0.001" name="Item_Visibility"
+value="{{ form_data.Item_Visibility if form_data else '' }}"
+placeholder="Enter item visibility" required>
+</div>
+
+
+<div class="form-group">
+<label>Item Type</label>
+<select name="Item_Type">
+
+<option value="" disabled {% if not form_data %}selected{% endif %}>Select item type</option>
+
+<option value="Baking Goods" {% if form_data and form_data.Item_Type=="Baking Goods" %}selected{% endif %}>Baking Goods</option>
+
+<option value="Breads" {% if form_data and form_data.Item_Type=="Breads" %}selected{% endif %}>Breads</option>
+
+<option value="Breakfast" {% if form_data and form_data.Item_Type=="Breakfast" %}selected{% endif %}>Breakfast</option>
+
+<option value="Canned" {% if form_data and form_data.Item_Type=="Canned" %}selected{% endif %}>Canned</option>
+
+<option value="Dairy" {% if form_data and form_data.Item_Type=="Dairy" %}selected{% endif %}>Dairy</option>
+
+<option value="Frozen Foods" {% if form_data and form_data.Item_Type=="Frozen Foods" %}selected{% endif %}>Frozen Foods</option>
+
+<option value="Fruits and Vegetables" {% if form_data and form_data.Item_Type=="Fruits and Vegetables" %}selected{% endif %}>Fruits and Vegetables</option>
+
+<option value="Hard Drinks" {% if form_data and form_data.Item_Type=="Hard Drinks" %}selected{% endif %}>Hard Drinks</option>
+
+<option value="Health and Hygiene" {% if form_data and form_data.Item_Type=="Health and Hygiene" %}selected{% endif %}>Health and Hygiene</option>
+
+<option value="Household" {% if form_data and form_data.Item_Type=="Household" %}selected{% endif %}>Household</option>
+
+<option value="Meat" {% if form_data and form_data.Item_Type=="Meat" %}selected{% endif %}>Meat</option>
+
+<option value="Others" {% if form_data and form_data.Item_Type=="Others" %}selected{% endif %}>Others</option>
+
+<option value="Seafood" {% if form_data and form_data.Item_Type=="Seafood" %}selected{% endif %}>Seafood</option>
+
+<option value="Snack Foods" {% if form_data and form_data.Item_Type=="Snack Foods" %}selected{% endif %}>Snack Foods</option>
+
+<option value="Soft Drinks" {% if form_data and form_data.Item_Type=="Soft Drinks" %}selected{% endif %}>Soft Drinks</option>
+
+<option value="Starchy Foods" {% if form_data and form_data.Item_Type=="Starchy Foods" %}selected{% endif %}>Starchy Foods</option>
+
+</select>
+</div>
+
+
+<div class="form-group">
+<label>Item MRP</label>
+<input type="number" name="Item_MRP" min="10" max="10000"
+value="{{ form_data.Item_MRP if form_data else '' }}"
+placeholder="Enter item MRP" required>
+</div>
+
+
+<div class="form-group">
+<label>Outlet Establishment Year</label>
+<input type="number" name="Outlet_Establishment_Year"
+value="{{ form_data.Outlet_Establishment_Year if form_data else '' }}"
+placeholder="Enter establishment year" required>
+</div>
+
+
+<div class="form-group">
+<label>Outlet Size</label>
+<select name="Outlet_Size">
+
+<option value="" disabled {% if not form_data %}selected{% endif %}>Select outlet size</option>
+
+<option value="Small" {% if form_data and form_data.Outlet_Size=="Small" %}selected{% endif %}>Small</option>
+
+<option value="Medium" {% if form_data and form_data.Outlet_Size=="Medium" %}selected{% endif %}>Medium</option>
+
+<option value="High" {% if form_data and form_data.Outlet_Size=="High" %}selected{% endif %}>High</option>
+
+</select>
+</div>
+
+
+<div class="form-group">
+<label>Outlet Location Type</label>
+<select name="Outlet_Location_Type">
+
+<option value="" disabled {% if not form_data %}selected{% endif %}>Select city type</option>
+
+<option value="Tier 1" {% if form_data and form_data.Outlet_Location_Type=="Tier 1" %}selected{% endif %}>Small City</option>
+
+<option value="Tier 2" {% if form_data and form_data.Outlet_Location_Type=="Tier 2" %}selected{% endif %}>Medium City</option>
+
+<option value="Tier 3" {% if form_data and form_data.Outlet_Location_Type=="Tier 3" %}selected{% endif %}>Large City</option>
+
+</select>
+</div>
+
+
+<div class="form-group">
+<label>Outlet Type</label>
+<select name="Outlet_Type">
+
+<option value="" disabled {% if not form_data %}selected{% endif %}>Select outlet type</option>
+
+<option value="Grocery Store" {% if form_data and form_data.Outlet_Type=="Grocery Store" %}selected{% endif %}>Small Retail Outlet</option>
+
+<option value="Supermarket Type1" {% if form_data and form_data.Outlet_Type=="Supermarket Type1" %}selected{% endif %}>Mid-Size Supermarket</option>
+
+<option value="Supermarket Type2" {% if form_data and form_data.Outlet_Type=="Supermarket Type2" %}selected{% endif %}>Large Supermarket</option>
+
+<option value="Supermarket Type3" {% if form_data and form_data.Outlet_Type=="Supermarket Type3" %}selected{% endif %}>Mega Retail Center</option>
+
+</select>
+</div>
+
+
+<button class="predict" type="submit">Predict Sales</button>
+
+<button class="clear" type="button" onclick="clearForm()">Clear Form</button>
+
+</form>
+
+{% if prediction_text %}
+<div class="result">
+{{ prediction_text }}
+</div>
+{% endif %}
+
+</div>
+
+
+<script>
+
+window.onload = function(){
+
+const result = document.querySelector(".result")
+
+if(result && result.innerText.trim() !== ""){
+result.scrollIntoView({behavior:"smooth"})
+}
+
+}
+
+
+function clearForm(){
+
+document.querySelectorAll("#predictionForm input").forEach(input => {
+input.value = ""
+})
+
+document.querySelectorAll("#predictionForm select").forEach(select => {
+select.selectedIndex = 0
+})
+
+const result = document.querySelector(".result")
+
+if(result){
+result.style.display = "none"
+}
+
+}
+</script>
+
+</body>
+</html>
