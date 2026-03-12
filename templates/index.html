@@ -68,6 +68,8 @@ box-shadow:0 0 0 2px rgba(99,102,241,0.3);
 .range{
 font-size:12px;
 color:#6b7280;
+display:block;
+margin-top:3px;
 }
 
 button{
@@ -149,6 +151,7 @@ placeholder="Enter item weight" required>
 <input type="number" step="0.001" name="Item_Visibility"
 value="{{ form_data.Item_Visibility if form_data else '' }}"
 placeholder="Enter item visibility" required>
+<span class="range">(Range: 0 – 1)</span>
 </div>
 
 
@@ -207,6 +210,7 @@ placeholder="Enter item MRP" required>
 <input type="number" name="Outlet_Establishment_Year"
 value="{{ form_data.Outlet_Establishment_Year if form_data else '' }}"
 placeholder="Enter establishment year" required>
+<span class="range">(Range: 1975 – 2026)</span>
 </div>
 
 
