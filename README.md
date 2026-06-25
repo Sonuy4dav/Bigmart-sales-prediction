@@ -12,13 +12,6 @@ https://bigmart-sales-prediction-27c1.onrender.com
 
 A machine learning-powered web application that predicts product sales for BigMart outlets using advanced regression techniques and feature engineering.
 
----
-
-## 👨‍💻 Developer
-**Sonu Yadav** – Model Building, Deployment & Backend Development
-
----
-
 ## 🧠 Problem Statement
 Retail businesses often struggle with accurate demand forecasting, leading to:
 
